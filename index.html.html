@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SMSI ISO 27001 — Smalter — Suivi des preuves</title>
+<style>
+:root{
+  --bg:#eff5fa;
+  --panel:#ffffff;
+  --panel-2:#f8fafc;
+  --text:#1f2328;
+  --muted:#6b7280;
+  --blue:#2563eb;
+  --blue-light:#dbeafe;
+  --green:#16a34a;
+  --green-light:#dcfce7;
+  --orange:#ea580c;
+  --orange-light:#ffedd5;
+  --purple:#7c3aed;
+  --red:#dc2626;
+  --red-light:#fee2e2;
+  --gray:#6b7280;
+  --border:#d1d5db;
+  --border-soft:#e5e7eb;
+  --shadow:0 10px 25px rgba(53, 48, 48, 0.15);
+}
+body.dark{
+  --bg:#282a2e;
+  --panel:#1b1f24;
+  --panel-2:#252a31;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --blue:#60a5fa;
+  --blue-light:#1e3a8a;
+  --green:#22c55e;
+  --green-light:#14532d;
+  --orange:#fb923c;
+  --orange-light:#7c2d12;
+  --purple:#a78bfa;
+  --red:#ff4d4d;
+  --red-light:#7f1d1d;
+  --gray:#9ca3af;
+  --border:#3a3f48;
+  --border-soft:#2a2f36;
+  --shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding:30px;
+  transition:background 0.3s, color 0.3s;
+}
+.header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  margin-bottom:25px;
+}
+.header img{
+  width:90px;
+  border-radius:14px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow);
+}
+.title{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-0.3px;
+}
+.subtitle{
+  font-size:14px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.controls{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+button{
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:600;
+  transition:all 0.2s;
+  display:inline-flex;
+  align-items:center;
+}
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--shadow);
+}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.success{background:var(--green);color:white;border-color:var(--green)}
+button.danger{background:var(--red);color:white;border-color:var(--red)}
+button.warn{background:var(--orange);color:white;border-color:var(--orange)}
+button.small{padding:5px 10px;font-size:11px;border-radius:6px}
+.summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+  gap:12px;
+  margin:20px auto 25px;
+  max-width:1300px;
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow:var(--shadow);
+}
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  font-weight:600;
+}
+.stat-value{
+  font-size:24px;
+  font-weight:800;
+  margin-top:4px;
+}
+.stat-value.blue{color:var(--blue)}
+.stat-value.green{color:var(--green)}
+.stat-value.red{color:var(--red)}
+.stat-value.orange{color:var(--orange)}
+.stat-value.purple{color:var(--purple)}
+
+.progress-bar-wrap{
+  max-width:1300px;
+  margin:0 auto 25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 20px;
+  box-shadow:var(--shadow);
+}
+.progress-bar-track{
+  background:var(--border);
+  border-radius:8px;
+  height:14px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.progress-bar-fill{
+  background:linear-gradient(90deg, var(--blue), var(--green));
+  height:100%;
+  transition:width 0.4s;
+}
+
+.search-bar{
+  max-width:1300px;
+  margin:0 auto 14px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  position:relative;
+}
+.search-bar input{
+  flex:1;
+  padding:10px 14px 10px 38px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:14px;
+}
+.search-icon{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+}
+.filters-bar{
+  max-width:1300px;
+  margin:0 auto 20px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  font-size:13px;
+}
+.filters-bar select{
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:13px;
+}
+.filters-bar label{
+  color:var(--muted);
+  font-weight:600;
+}
+
+.tree-container{
+  max-width:1300px;
+  margin:0 auto;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+
+.node{
+  margin-left:18px;
+  border-left:2px dashed var(--border);
+  padding-left:14px;
+  margin-top:4px;
+}
+.node.root{
+  margin-left:0;
+  border-left:none;
+  padding-left:0;
+  margin-top:14px;
+}
+.folder{
+  cursor:pointer;
+  padding:10px 12px;
+  font-weight:700;
+  font-size:14px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:background 0.15s;
+}
+.folder:hover{
+  background:rgba(37, 99, 235, 0.08);
+}
+.folder.done{
+  color:var(--green);
+}
+.folder-icon{
+  display:inline-flex;
+  align-items:center;
+  color:#eab308;
+  flex-shrink:0;
+}
+body.dark .folder-icon{color:#fbbf24}
+
+.children{
+  display:none;
+}
+.children.open{
+  display:block;
+}
+
+.file-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:13.5px;
+  margin-left:8px;
+  cursor:pointer;
+  transition:0.15s;
+  border:1px solid transparent;
+}
+.file-row:hover{
+  background:rgba(0,0,0,0.04);
+}
+body.dark .file-row:hover{
+  background:rgba(255,255,255,0.05);
+}
+.file-row.expanded{
+  background:var(--panel-2);
+  border-color:var(--border);
+}
+.file-row .check{
+  display:flex;
+  align-items:center;
+}
+.file-row input[type="checkbox"]{
+  transform:scale(1.15);
+  cursor:pointer;
+  accent-color:var(--green);
+}
+.file-row .name{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.file-row .row-1{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.file-row.done .row-1 strong{
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.file-row .desc{
+  font-size:12px;
+  color:var(--muted);
+}
+.file-row .quick-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:2px;
+}
+.quick-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 7px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:600;
+  background:var(--panel-2);
+  color:var(--muted);
+  border:1px solid var(--border-soft);
+}
+.quick-tag.has{color:var(--text);background:var(--blue-light);border-color:var(--blue)}
+.quick-tag.delivered{color:var(--green);background:var(--green-light);border-color:var(--green)}
+.quick-tag.approved{color:var(--green);background:var(--green-light);border-color:var(--green)}
+.quick-tag.pending{color:var(--orange);background:var(--orange-light);border-color:var(--orange)}
+.quick-tag.rejected{color:var(--red);background:var(--red-light);border-color:var(--red)}
+.expand-toggle{
+  display:flex;
+  align-items:center;
+  color:var(--muted);
+  transition:transform 0.2s;
+}
+.file-row.expanded .expand-toggle{
+  transform:rotate(90deg);
+}
+
+.file-icon{
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+}
+.file-icon.xlsx{color:#16a34a}
+.file-icon.docx{color:#2563eb}
+.file-icon.pdf{color:#dc2626}
+.file-icon.diag{color:#7c3aed}
+.file-icon.png{color:#d97706}
+body.dark .file-icon.xlsx{color:#86efac}
+body.dark .file-icon.docx{color:#93c5fd}
+body.dark .file-icon.pdf{color:#fca5a5}
+body.dark .file-icon.diag{color:#d8b4fe}
+body.dark .file-icon.png{color:#fcd34d}
+
+.fmt-badge{
+  display:inline-block;
+  font-size:10px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:5px;
+  letter-spacing:0.4px;
+  vertical-align:middle;
+}
+.fmt-xlsx{background:#dcfce7;color:#16a34a}
+.fmt-docx{background:#dbeafe;color:#2563eb}
+.fmt-pdf{background:#fee2e2;color:#dc2626}
+.fmt-png{background:#fef3c7;color:#d97706}
+.fmt-diag{background:#f3e8ff;color:#7c3aed}
+body.dark .fmt-xlsx{background:#14532d;color:#86efac}
+body.dark .fmt-docx{background:#1e3a8a;color:#93c5fd}
+body.dark .fmt-pdf{background:#7f1d1d;color:#fca5a5}
+body.dark .fmt-png{background:#78350f;color:#fcd34d}
+body.dark .fmt-diag{background:#581c87;color:#d8b4fe}
+
+.iso-ref{
+  font-size:11px;
+  color:var(--muted);
+  font-style:italic;
+}
+.btn-icon{
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  margin-right:6px;
+}
+.section-cat-count{
+  margin-left:auto;
+  font-weight:600;
+  font-size:12px;
+  color:var(--muted);
+  padding:2px 8px;
+  background:var(--bg);
+  border-radius:8px;
+}
+
+/* DETAIL PANEL */
+.detail-panel{
+  margin:6px 8px 14px 36px;
+  background:var(--panel-2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 18px;
+  display:none;
+}
+.detail-panel.open{
+  display:block;
+}
+.detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:12px 18px;
+}
+@media (max-width:720px){
+  .detail-grid{grid-template-columns:1fr}
+}
+.detail-section{
+  background:var(--panel);
+  border:1px solid var(--border-soft);
+  border-radius:8px;
+  padding:12px 14px;
+}
+.detail-section.full{
+  grid-column:1 / -1;
+}
+.detail-section h4{
+  margin:0 0 10px 0;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.field{
+  margin-bottom:10px;
+}
+.field:last-child{margin-bottom:0}
+.field label{
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  margin-bottom:3px;
+  text-transform:uppercase;
+  letter-spacing:0.4px;
+}
+.field input, .field select, .field textarea{
+  width:100%;
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:13px;
+  font-family:inherit;
+}
+.field textarea{
+  resize:vertical;
+  min-height:60px;
+}
+.field-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.validation-status{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+
+.thread{
+  margin-top:8px;
+}
+.message{
+  background:var(--panel-2);
+  border:1px solid var(--border-soft);
+  border-radius:8px;
+  padding:8px 12px;
+  margin-bottom:8px;
+}
+.message-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:4px;
+  font-weight:600;
+}
+.message-body{
+  font-size:13px;
+  white-space:pre-wrap;
+}
+.thread-empty{
+  color:var(--muted);
+  font-size:12px;
+  font-style:italic;
+  padding:6px 0;
+}
+.new-message-form{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:6px;
+  padding-top:8px;
+  margin-top:8px;
+  border-top:1px dashed var(--border);
+}
+.new-message-form .row{
+  display:grid;
+  grid-template-columns:1fr 130px;
+  gap:6px;
+}
+
+.legend{
+  max-width:1300px;
+  margin:25px auto 0;
+  padding:16px 20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:13px;
+}
+.legend-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:8px;
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.hidden{display:none !important}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2QvUAF584-UcIyF93_PQczNbWaAq0IiwdRw&s">
+  <div class="title">SMSI ISO 27001:2022 — Smalter</div>
+  <div class="subtitle">Suivi des preuves &middot; Périmètre IT / Conseil / Développement</div>
+  <div class="controls">
+    <button onclick="toggleTheme()"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>Mode sombre/clair</button>
+    <button onclick="expandAll()"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>Tout déplier</button>
+    <button onclick="collapseAll()"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span>Tout replier</button>
+    <button onclick="resetAll()"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>Réinitialiser</button>
+    <button onclick="exportCSV()"><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Exporter CSV (avec suivi)</button>
+  </div>
+</div>
+
+<div class="summary">
+  <div class="stat"><div class="stat-label">Total preuves</div><div class="stat-value blue" id="stat-total">0</div></div>
+  <div class="stat"><div class="stat-label">Livrées</div><div class="stat-value green" id="stat-done">0</div></div>
+  <div class="stat"><div class="stat-label">Restantes</div><div class="stat-value orange" id="stat-remaining">0</div></div>
+  <div class="stat"><div class="stat-label">Approuvées</div><div class="stat-value green" id="stat-approved">0</div></div>
+  <div class="stat"><div class="stat-label">En attente val.</div><div class="stat-value orange" id="stat-pending">0</div></div>
+  <div class="stat"><div class="stat-label">Rejetées</div><div class="stat-value red" id="stat-rejected">0</div></div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span style="font-weight:700">Progression globale (livraison)</span>
+    <span id="progress-text" style="font-weight:800;color:var(--blue)">0%</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="search-bar">
+  <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+  <input type="text" id="search" placeholder="Rechercher un livrable, un contrôle, un responsable, une note..." oninput="filterTree()">
+</div>
+
+<div class="filters-bar">
+  <label>Filtrer par responsable :</label>
+  <select id="filter-resp" onchange="filterTree()">
+    <option value="">— Tous —</option>
+  </select>
+  <label>Statut validation :</label>
+  <select id="filter-valid" onchange="filterTree()">
+    <option value="">— Tous —</option>
+    <option value="pending">En attente</option>
+    <option value="approved">Approuvée</option>
+    <option value="rejected">Rejetée</option>
+    <option value="none">Non renseignée</option>
+  </select>
+  <label>État livraison :</label>
+  <select id="filter-state" onchange="filterTree()">
+    <option value="">— Tous —</option>
+    <option value="done">Livrée</option>
+    <option value="todo">Restante</option>
+  </select>
+</div>
+
+<div class="tree-container" id="tree"></div>
+
+<div class="legend">
+  <div style="font-weight:700;margin-bottom:6px">Légende — Formats des preuves</div>
+  <div class="legend-row">
+    <div class="legend-item"><span class="fmt-badge fmt-docx">DOCX</span> Word (politique, procédure, rapport)</div>
+    <div class="legend-item"><span class="fmt-badge fmt-xlsx">XLSX</span> Excel (registre, matrice, tableau)</div>
+    <div class="legend-item"><span class="fmt-badge fmt-pdf">PDF</span> Document signé / archivé</div>
+    <div class="legend-item"><span class="fmt-badge fmt-diag">DIAG</span> Diagramme / Schéma</div>
+    <div class="legend-item"><span class="fmt-badge fmt-png">PNG</span> Capture d'écran / preuve visuelle</div>
+  </div>
+  <div class="legend-row" style="margin-top:8px">
+    <div class="legend-item"><span class="quick-tag has">Responsable</span></div>
+    <div class="legend-item"><span class="quick-tag delivered">Livrée</span></div>
+    <div class="legend-item"><span class="quick-tag approved">Approuvée</span></div>
+    <div class="legend-item"><span class="quick-tag pending">En attente</span></div>
+    <div class="legend-item"><span class="quick-tag rejected">Rejetée</span></div>
+  </div>
+</div>
+
+<script>
+const DB = "smalter_iso27001_suivi";
+let db;
+
+const RESPONSABLES = [
+  "Direction Générale (DG)",
+  "RSSI",
+  "DPO",
+  "CTO / Architecte",
+  "IT",
+  "DevOps / DevSecOps",
+  "RH",
+  "Juridique",
+  "Direction Achats",
+  "Services Généraux",
+  "Direction Commerciale",
+  "Marketing / Communication",
+  "Comptabilité / Finance",
+  "Auditeur interne",
+  "Auditeur externe",
+  "Chef de projet",
+  "Métiers (utilisateurs)",
+  "Autre"
+];
+
+/* ============================================================
+   DATA — Structure exhaustive des preuves (238 entries)
+   ============================================================ */
+const DATA = [
+["00 — CADRAGE & GOUVERNANCE SMSI", [
+  ["00.1 — Avant-propos & Cadrage initial", [
+    {n:"Note_Cadrage_SMSI_Smalter.docx", iso:"Avant-propos / 0.1", desc:"Note de cadrage SMSI — contexte, motivations, objectifs"},
+    {n:"Cartographie_Integration_Referentiels.docx", iso:"0.2", desc:"Intégration ISO 27001 / 9001 / 22301 / SOC 2"},
+    {n:"Schema_PDCA_Smalter.pdf", iso:"0.4", desc:"Schéma PDCA intégré au cycle de gestion"}
+  ]],
+  ["00.2 — Domaine d'application & Références", [
+    {n:"Rapport_Definition_Domaine_Application.docx", iso:"Clause 1", desc:"Périmètre SMSI — IT / Conseil / Développement"},
+    {n:"Registre_References_Normatives.xlsx", iso:"Clause 2", desc:"ISO 27001/02/05/17/18, RGPD, etc."},
+    {n:"Glossaire_SMSI_Smalter.docx", iso:"3.1", desc:"Termes ISO 27000 + définitions internes"},
+    {n:"Glossaire_Termes_Techniques_IT.docx", iso:"3.2", desc:"Termes IT/Conseil/Dev"},
+    {n:"Tableau_Abreviations_SMSI.xlsx", iso:"3.3", desc:"Acronymes : SMSI, RSSI, DPO, SoA, IAM, MFA…"}
+  ]],
+  ["00.3 — Contexte de l'organisation (Clause 4)", [
+    {n:"Rapport_Analyse_Contexte_Smalter.docx", iso:"4.1", desc:"Enjeux internes/externes (corporate + RH)"},
+    {n:"Matrice_SWOT_Securite.xlsx", iso:"4.1", desc:"Forces/Faiblesses/Opportunités/Menaces sécurité"},
+    {n:"Registre_Parties_Interessees.xlsx", iso:"4.2", desc:"Liste des parties + leurs exigences"},
+    {n:"Tableau_Exigences_Parties_Interessees.xlsx", iso:"4.2", desc:"Exigences par partie (internes/externes)"},
+    {n:"Declaration_Perimetre_SMSI.docx", iso:"4.3", desc:"Frontières géo / org / techniques"},
+    {n:"Cartographie_Perimetre_InOut_Scope.pdf", iso:"4.3", desc:"Diagramme In-Scope / Out-of-Scope"},
+    {n:"Document_Limites_SMSI.docx", iso:"4.3", desc:"Justification des exclusions"},
+    {n:"Dossier_Gouvernance_SMSI.docx", iso:"4.4", desc:"Documents fondateurs du SMSI"}
+  ]],
+  ["00.4 — Leadership & Engagement direction (Clause 5)", [
+    {n:"Lettre_Engagement_Direction.pdf", iso:"5.1", desc:"Lettre signée par le DG"},
+    {n:"PV_Creation_Comite_Securite.pdf", iso:"5.1", desc:"Procès-verbal création comité"},
+    {n:"Planning_Comites_Securite.xlsx", iso:"5.1+", desc:"Calendrier trimestriel + ordres du jour types"},
+    {n:"PV_Comite_Securite.pdf", iso:"5.1+", desc:"PV de chaque réunion comité"},
+    {n:"Preuve_Allocation_Budget_Securite.pdf", iso:"5.1", desc:"Décision budgétaire signée"},
+    {n:"Politique_Securite_Information.docx", iso:"5.2", desc:"PSSI signée par la DG"},
+    {n:"Document_Reference_Regles_Or_Securite.docx", iso:"5.2", desc:"Règles d'or non-techniques"},
+    {n:"Matrice_RACI_Securite.xlsx", iso:"5.3", desc:"Rôles RSSI, DPO, Dev, Ops, Support"},
+    {n:"Organigramme_Securite_Smalter.pdf", iso:"5.3+", desc:"Organigramme + lignes de reporting"}
+  ]]
+]],
+
+["01 — POLITIQUES SMSI", [
+  ["01.1 — Politiques transverses", [
+    {n:"Politique_IAM_Acces.docx", iso:"5.2+ / A.5.15-18", desc:"Gestion des accès logiques (RBAC, moindre privilège)"},
+    {n:"Politique_MotsDePasse_MFA.docx", iso:"5.2+ / A.5.17", desc:"Complexité, rotation, MFA obligatoire"},
+    {n:"Politique_Classification_Donnees.docx", iso:"5.2+ / A.5.12", desc:"PUBLIC / INTERNE / CONFIDENTIEL / SECRET"},
+    {n:"Politique_Sauvegarde_Restauration.docx", iso:"5.2+ / A.8.13", desc:"Fréquence, RTO/RPO, tests"},
+    {n:"Politique_Gestion_Incidents.docx", iso:"5.2+ / A.5.24", desc:"Détection → notification CNIL 72h"},
+    {n:"Politique_Gestion_Fournisseurs.docx", iso:"5.2+ / A.5.19", desc:"Sélection, évaluation, sortie"},
+    {n:"Politique_Teletravail_Acces_Distants.docx", iso:"5.2+ / A.6.7", desc:"VPN, équipements, interdictions"},
+    {n:"Politique_Confidentialite_Donnees.docx", iso:"5.2+ / A.5.34", desc:"Confidentialité + RGPD"},
+    {n:"Politique_Chiffrement.docx", iso:"A.8.24", desc:"Règles de cryptographie"},
+    {n:"Politique_Securite_Reseau.docx", iso:"A.8.20", desc:"Architecture & défense réseau"},
+    {n:"Politique_Securite_Physique.docx", iso:"A.7", desc:"Locaux, accès, supports"},
+    {n:"Politique_Developpement_Securise.docx", iso:"A.8.25", desc:"SDLC sécurisé pour projets clients"},
+    {n:"Politique_Continuite_Activite.docx", iso:"A.5.30", desc:"Politique PCA"},
+    {n:"Politique_Archivage_Physique.docx", iso:"A.5.33", desc:"Archivage docs sensibles"},
+    {n:"Politique_Filtrage_Web.docx", iso:"A.8.23", desc:"Filtrage réseau corporate"}
+  ]]
+]],
+
+["02 — GESTION DES RISQUES", [
+  ["02.1 — Méthodologie & Plan", [
+    {n:"Methodologie_Analyse_Risques.docx", iso:"6.1.1 / 0.3", desc:"Méthode formelle d'analyse des risques"},
+    {n:"Plan_Gestion_Risques_Opportunites.xlsx", iso:"6.1.1", desc:"Identification + planification"},
+    {n:"Matrice_Impact_Probabilite.xlsx", iso:"6.1.2+", desc:"Grille évaluation 1-5 × 1-5"},
+    {n:"Criteres_Acceptabilite_Risques.docx", iso:"6.1.2", desc:"Seuils définis par la direction"}
+  ]],
+  ["02.2 — Registre & Traitement", [
+    {n:"Registre_Risques_MASTER.xlsx", iso:"6.1.2 / A.5.7", desc:"Registre central de tous les risques"},
+    {n:"Rapport_Appreciation_Initiale_Risques.docx", iso:"6.1.2", desc:"Première analyse formelle"},
+    {n:"Plan_Traitement_Risques.xlsx", iso:"6.1.3", desc:"Mesures pour chaque risque traité"},
+    {n:"Mise_en_Oeuvre_Traitement_Risques.xlsx", iso:"8.3", desc:"Preuves d'application effective"},
+    {n:"Rapports_Appreciation_Periodique_Risques.docx", iso:"8.2", desc:"Revues semestrielles"}
+  ]],
+  ["02.3 — Ateliers & Historique", [
+    {n:"Comptes_Rendus_Ateliers_Risques.pdf", iso:"6.1", desc:"PV des ateliers d'identification"},
+    {n:"Historique_Analyses_Risques.xlsx", iso:"6.1", desc:"Versions successives du registre"},
+    {n:"Bulletin_Veille_Menace.pdf", iso:"A.5.7", desc:"Synthèse mensuelle pour direction"},
+    {n:"Suivi_Traitement_Risques.xlsx", iso:"6.1.3", desc:"État d'avancement des traitements"}
+  ]]
+]],
+
+["03 — DDS & SoA (Statement of Applicability)", [
+  {n:"SoA_Smalter_v1.xlsx", iso:"6.1.3 / Annexe A", desc:"Déclaration d'applicabilité 93 contrôles"},
+  {n:"Mapping_Risques_Controles.xlsx", iso:"6.1.3+", desc:"Risques → contrôles ISO Annexe A"},
+  {n:"Mapping_Controles_Preuves.xlsx", iso:"6.1.3+", desc:"Contrôles → preuves d'implémentation"},
+  {n:"Matrice_Gap_Analysis_ISO27001.xlsx", iso:"6.1.3+", desc:"Écarts maturité actuelle vs ISO"}
+]],
+
+["04 — PLANIFICATION & OBJECTIFS", [
+  {n:"Rapport_Objectifs_Securite_KPI.xlsx", iso:"6.2", desc:"Objectifs SMART + plan d'atteinte"},
+  {n:"Plan_Gestion_Modifications_SMSI.docx", iso:"6.3", desc:"Procédure de changement contrôlé"},
+  {n:"Procedure_Gestion_Changements.docx", iso:"A.8.32", desc:"Change management opérationnel"}
+]],
+
+["05 — RESSOURCES, COMPÉTENCES & FORMATION", [
+  ["05.1 — Ressources & Budget", [
+    {n:"Plan_Ressources_SMSI.docx", iso:"7.1", desc:"Ressources humaines, financières, techno"},
+    {n:"Budget_Securite_Annuel.xlsx", iso:"7.1", desc:"Budget alloué et consommé"}
+  ]],
+  ["05.2 — Compétences & Formation", [
+    {n:"Matrice_Competences_Securite.xlsx", iso:"7.2", desc:"Compétences requises par rôle"},
+    {n:"Plan_Formation_Sensibilisation.xlsx", iso:"7.2 / A.6.3", desc:"Plan annuel + budget"},
+    {n:"Attestations_Formation_Individuelles.pdf", iso:"7.2", desc:"Attestations signées par employé"},
+    {n:"Registres_Formation_Continue.xlsx", iso:"7.2+", desc:"Registre par employé (CISSP, ISO LI/LA…)"},
+    {n:"Programme_Sensibilisation_Annuel.docx", iso:"7.3 / A.6.3", desc:"Phishing, secure coding, RGPD"},
+    {n:"Preuves_Diffusion_Sensibilisation.pdf", iso:"7.3", desc:"Mailings, captures intranet, signatures"}
+  ]],
+  ["05.3 — Communication", [
+    {n:"Plan_Communication_SMSI.docx", iso:"7.4", desc:"Comm interne + externe"}
+  ]]
+]],
+
+["06 — DOCUMENTATION SMSI (Clause 7.5)", [
+  {n:"Liste_Maitresse_Documents_SMSI.xlsx", iso:"7.5.1", desc:"Index général des documents SMSI"},
+  {n:"Procedure_Creation_MAJ_Documentaire.docx", iso:"7.5.2", desc:"Workflow création/mise à jour"},
+  {n:"Procedure_Controle_Archivage_Documentaire.docx", iso:"7.5.3", desc:"Disponibilité, distribution, archivage"},
+  {n:"Procedure_Gestion_Enregistrements.docx", iso:"7.5", desc:"Gestion des enregistrements/preuves"}
+]],
+
+["07 — FONCTIONNEMENT & ARCHITECTURE (Clause 8)", [
+  ["07.1 — Procédures opérationnelles", [
+    {n:"Procedures_Operations_Securisees.docx", iso:"8.1 / A.5.37", desc:"Procédures d'exploitation"},
+    {n:"Registre_Changements_Operationnels.xlsx", iso:"8.1", desc:"Historique des changements"},
+    {n:"Guide_Utilisateur_Outils_Internes.docx", iso:"A.5.37", desc:"Intranet, outils RH, compta + consignes sécurité"}
+  ]],
+  ["07.2 — Architecture technique", [
+    {n:"Document_Architecture_SI_Globale.docx", iso:"8.1+", desc:"Architecture complète Smalter"},
+    {n:"Diagramme_Architecture_SI.pdf", iso:"8.1+", desc:"Diagramme technique"},
+    {n:"Diagramme_Flux_Reseau_Applicatifs.pdf", iso:"8.1+", desc:"Flux entrants/internes/sortants"},
+    {n:"Data_Flow_Diagram.pdf", iso:"8.1+", desc:"DFD avec classification données"},
+    {n:"Documentation_Technique_Securite.docx", iso:"8.1+", desc:"Runbooks, configs, durcissement"}
+  ]]
+]],
+
+["08 — GESTION DES ACTIFS (A.5.9 — A.5.13)", [
+  {n:"Inventaire_Actifs_MASTER.xlsx", iso:"A.5.9", desc:"Inventaire complet (matériel, logiciel, données)"},
+  {n:"Inventaire_Actifs_NonIT.xlsx", iso:"A.5.9", desc:"Documents papier, équipements bureau, contrats"},
+  {n:"Liste_Actifs_InScope.xlsx", iso:"A.5.9", desc:"Sous-ensemble inscope SMSI"},
+  {n:"Attribution_Proprietaires_Actifs.xlsx", iso:"A.5.9", desc:"Propriétaire désigné par actif"},
+  {n:"Formulaire_Engagement_Utilisation_Acceptable.docx", iso:"A.5.10", desc:"Signé par chaque collaborateur"},
+  {n:"Checklist_Restitution_Actifs.docx", iso:"A.5.11", desc:"Badge, matériel, documents (RH)"},
+  {n:"Guide_Classification_Documents.docx", iso:"A.5.12", desc:"Modèles courriers/présentations/rapports"},
+  {n:"Modeles_Documents_Marques.docx", iso:"A.5.13", desc:"En-têtes/pieds de page classifiés"},
+  {n:"Procedure_Transfert_Securise.docx", iso:"A.5.14", desc:"Transfert sécurisé (courrier, chiffrement)"}
+]],
+
+["09 — CONTRÔLE D'ACCÈS & IAM", [
+  ["09.1 — Procédures IAM", [
+    {n:"Procedure_IAM_Cycle_Vie_Identites.docx", iso:"A.5.16", desc:"Création/modification/suppression comptes"},
+    {n:"Procedure_RH_Comptes.docx", iso:"A.5.16", desc:"Workflow onboarding/offboarding RH↔IT"},
+    {n:"Procedure_Comptes_Privilegies.docx", iso:"A.8.2 / A.8.18", desc:"Privilèges admin, break-glass"},
+    {n:"Procedure_Remise_Initiale_Identifiants.docx", iso:"A.5.17", desc:"Remise sécurisée + sensibilisation"},
+    {n:"Procedure_Securite_API.docx", iso:"A.8.5", desc:"Authentification API, tokens"}
+  ]],
+  ["09.2 — Matrices & Registres", [
+    {n:"Matrice_RBAC.xlsx", iso:"8.1+ / A.5.18", desc:"Rôles × ressources × permissions"},
+    {n:"Registre_Badges_Acces_Locaux.xlsx", iso:"A.5.15", desc:"Habilitations physiques"},
+    {n:"Planning_Revue_Trimestrielle_Habilitations.xlsx", iso:"A.5.18", desc:"Revue périodique des droits"}
+  ]],
+  ["09.3 — Preuves d'accès", [
+    {n:"Logs_Acces_Centralises_SIEM.xlsx", iso:"8.1+ / A.8.15", desc:"Export logs + rapports périodiques"},
+    {n:"Rapport_Couverture_MFA.xlsx", iso:"8.1+ / A.5.17", desc:"Taux MFA par système"},
+    {n:"Captures_MFA_Configuration.png", iso:"A.5.17", desc:"Screenshots des paramétrages MFA"},
+    {n:"Revues_Acces_Periodiques.xlsx", iso:"A.5.18", desc:"PV revues + écarts"},
+    {n:"Registre_Validations_Approbations_Securite.xlsx", iso:"8.1+", desc:"Approbations déploiements/accès"}
+  ]]
+]],
+
+["10 — CRYPTOGRAPHIE (A.8.24)", [
+  {n:"Procedure_Gestion_Cles.docx", iso:"A.8.24", desc:"KMS, rotation, sauvegarde clés"},
+  {n:"Standards_TLS.docx", iso:"A.8.24", desc:"Versions/chiffrements autorisés"},
+  {n:"Inventaire_Algorithmes_Utilises.xlsx", iso:"A.8.24", desc:"Algorithmes par usage"},
+  {n:"Captures_Configuration_Chiffrement.png", iso:"A.8.24", desc:"Screenshots configs HTTPS, BDD"}
+]],
+
+["11 — SÉCURITÉ PHYSIQUE (A.7)", [
+  ["11.1 — Périmètres & Accès", [
+    {n:"Plan_Locaux_Zonage_Securite.pdf", iso:"A.7.1", desc:"Plan avec zones publiques/restreintes/critiques"},
+    {n:"Procedure_Accueil_Visiteurs.docx", iso:"A.7.2", desc:"Accueil + registre"},
+    {n:"Registre_Entrees_Sorties_Visiteurs.xlsx", iso:"A.7.2", desc:"Papier ou numérique"},
+    {n:"Fiche_Securite_Par_Local.docx", iso:"A.7.3", desc:"Qui a accès, quelles précautions"},
+    {n:"Planning_Rondes_Securite.xlsx", iso:"A.7.4", desc:"Registre des contrôles"},
+    {n:"Captures_Videosurveillance_Configuration.png", iso:"A.7.4", desc:"Screenshots des paramètres CCTV"}
+  ]],
+  ["11.2 — Risques physiques & Environnement", [
+    {n:"Evaluation_Risques_Physiques_Locaux.xlsx", iso:"A.7.5", desc:"Inondation, incendie, intrusion + plan mitigation"},
+    {n:"Consignes_Intervenants_Externes.docx", iso:"A.7.6", desc:"Zones sensibles"},
+    {n:"Checklist_Conformite_Bureau_Propre.xlsx", iso:"A.7.7", desc:"Contrôles inopinés"},
+    {n:"Affichage_Consignes_Bureau_Propre.png", iso:"A.7.7", desc:"Photo des affichages"}
+  ]],
+  ["11.3 — Matériel", [
+    {n:"Inventaire_Equipements_Sensibles.xlsx", iso:"A.7.8", desc:"Règles fixation/ancrage"},
+    {n:"Procedure_Transport_Securise.docx", iso:"A.7.9", desc:"Documents/matériel sensible en déplacement"},
+    {n:"Procedure_Destruction_Documents_Papier.docx", iso:"A.7.10", desc:"Broyage, prestataire certifié"},
+    {n:"Contrat_Maintenance_Onduleurs.pdf", iso:"A.7.11", desc:"Onduleurs/groupes électrogènes"},
+    {n:"Inspection_Armoires_Brassage.xlsx", iso:"A.7.12", desc:"Checklist périodique"},
+    {n:"Planning_Maintenance_Preventive.xlsx", iso:"A.7.13", desc:"Équipements critiques"},
+    {n:"Certificat_Destruction_Supports.pdf", iso:"A.7.14", desc:"Disques durs, clés USB"},
+    {n:"Registre_Destructions_Materiel.xlsx", iso:"A.7.14", desc:"Traçabilité destructions"}
+  ]],
+  ["11.4 — Justifications cloud", [
+    {n:"Justification_Delegation_Cloud_Datacenter.docx", iso:"A.7.5/.6/.11/.12", desc:"Justification controles physiques délégués au cloud"}
+  ]]
+]],
+
+["12 — SÉCURITÉ DES OPÉRATIONS", [
+  ["12.1 — Logging & Monitoring", [
+    {n:"Procedure_Logging.docx", iso:"A.8.15", desc:"Production, stockage, protection des logs"},
+    {n:"Procedure_Monitoring.docx", iso:"A.8.16", desc:"Surveillance comportements anormaux"},
+    {n:"Procedure_Alerting.docx", iso:"A.8.16", desc:"Règles d'alerte SIEM"},
+    {n:"Captures_SIEM_Dashboards.png", iso:"A.8.16", desc:"Screenshots tableaux de bord"},
+    {n:"Rapports_Mensuels_Securite_Operationnelle.pdf", iso:"8.1+", desc:"Vulnérabilités, incidents, métriques"}
+  ]],
+  ["12.2 — Sauvegarde & Continuité", [
+    {n:"Procedure_Backup.docx", iso:"A.8.13", desc:"Procédure technique de sauvegarde"},
+    {n:"Logs_Rapports_Sauvegarde.xlsx", iso:"A.8.13", desc:"Logs + vérification intégrité"},
+    {n:"Preuves_Restauration_Test.pdf", iso:"A.8.13", desc:"Tests de restauration réussis avec dates"},
+    {n:"Plan_Redondance_Installations.docx", iso:"A.8.14", desc:"Architecture redondante"}
+  ]],
+  ["12.3 — Vulnérabilités & Patching", [
+    {n:"Procedure_Gestion_Vulnerabilites.docx", iso:"A.8.8", desc:"Identification → priorisation → traitement"},
+    {n:"Procedure_Patch_Management.docx", iso:"A.8.8", desc:"Délais et fenêtres de patching"},
+    {n:"Rapports_Scans_Vulnerabilites.pdf", iso:"A.8.8", desc:"Résultats scans + remédiations"},
+    {n:"Captures_EDR_Configuration.png", iso:"A.8.7", desc:"Screenshots antivirus/EDR"}
+  ]],
+  ["12.4 — Postes & Logiciels", [
+    {n:"Inventaire_Postes_Travail.xlsx", iso:"A.8.1", desc:"CMDB endpoint (matériel, OS, EDR, MDM)"},
+    {n:"Catalogue_Logiciels_Approuves.xlsx", iso:"A.8.19", desc:"Whitelist + procédure exception"},
+    {n:"Procedure_Installation_Logiciels_Postes.docx", iso:"A.8.19", desc:"Demandes & validations"},
+    {n:"Procedure_Synchronisation_Horloges_NTP.docx", iso:"A.8.17", desc:"Configuration NTP"}
+  ]]
+]],
+
+["13 — SÉCURITÉ COMMUNICATIONS / RÉSEAU", [
+  {n:"Diagramme_Architecture_Reseau.pdf", iso:"A.8.20", desc:"Architecture réseau complète"},
+  {n:"Procedure_Transfert_Securise_Donnees.docx", iso:"A.8.21", desc:"Protocoles autorisés"},
+  {n:"Schema_Cloisonnement_Reseaux.pdf", iso:"A.8.22", desc:"Segmentation VLAN/VPC"},
+  {n:"Liste_Categories_Sites_Bloques.xlsx", iso:"A.8.23", desc:"Filtrage Web + procédure exception"},
+  {n:"Captures_Firewall_Rules.png", iso:"A.8.20", desc:"Screenshots des règles firewall"}
+]],
+
+["14 — DEVSECOPS & DÉVELOPPEMENT", [
+  ["14.1 — Politiques & Procédures Dev", [
+    {n:"Procedure_Revue_Code.docx", iso:"A.8.28", desc:"Pull requests, approbations"},
+    {n:"Procedure_CI_CD_Securise.docx", iso:"A.8.25", desc:"Pipeline + contrôles intégrés"},
+    {n:"Procedure_Gestion_Secrets.docx", iso:"A.8.24 / A.8.4", desc:"Coffre de secrets, rotation"},
+    {n:"Procedure_SCA_Composition_Analysis.docx", iso:"A.5.21 / A.8.8", desc:"Analyse dépendances open source"},
+    {n:"Procedure_IaC_Securise.docx", iso:"A.8.9 / A.8.27", desc:"Infrastructure as Code sécurisée"},
+    {n:"Procedure_Separation_Environnements.docx", iso:"A.8.31", desc:"Dev / Test / Prod isolés"},
+    {n:"Procedure_Anonymisation_Donnees_Test.docx", iso:"A.8.33", desc:"Données de test (RGPD)"}
+  ]],
+  ["14.2 — Architecture & Conception", [
+    {n:"Document_Architecture_Securisee_Smalter.docx", iso:"A.8.27", desc:"Principes Defense in Depth, Zero Trust…"},
+    {n:"Threat_Models_Projets.xlsx", iso:"A.8.27", desc:"STRIDE par projet sensible"},
+    {n:"Specifications_Securite_Applications.docx", iso:"A.8.26", desc:"Exigences sécurité par application"}
+  ]],
+  ["14.3 — Tests & Audits techniques", [
+    {n:"Procedure_Tests_Securite_SAST_DAST.docx", iso:"A.8.29", desc:"Tests SAST/DAST en CI"},
+    {n:"Rapports_SAST_DAST.pdf", iso:"A.8.29", desc:"Résultats par release"},
+    {n:"Rapports_Pentests.pdf", iso:"A.8.29", desc:"Pentests applicatifs externes"},
+    {n:"Formulaire_Autorisation_Test_Intrusion.docx", iso:"A.8.34", desc:"Signé par direction"}
+  ]],
+  ["14.4 — Preuves de développement", [
+    {n:"Export_Logs_Git_Revues.xlsx", iso:"8.1+ / A.8.4", desc:"Historique commits, PR, scans SAST"},
+    {n:"Captures_Pipeline_CI_CD.png", iso:"8.1+", desc:"Screenshots des étapes pipeline"},
+    {n:"Export_Tickets_Securite.xlsx", iso:"8.1+", desc:"Jira/Linear/GitHub Issues"},
+    {n:"Procedure_Developpement_Externalise.docx", iso:"A.8.30", desc:"Sous-traitance dev / freelances"},
+    {n:"Liste_Controles_Techniques_Securite.xlsx", iso:"8.1+", desc:"Inventaire contrôles techniques"}
+  ]]
+]],
+
+["15 — FOURNISSEURS", [
+  {n:"Registre_Fournisseurs_Critiques.xlsx", iso:"A.5.19 / 8.1+", desc:"Fournisseurs F1/F2/F3/F4"},
+  {n:"Questionnaire_Securite_Fournisseurs.docx", iso:"A.5.19", desc:"Évaluation préalable"},
+  {n:"Questionnaire_Fournisseurs_Non_Critiques.docx", iso:"A.5.19", desc:"Version simplifiée"},
+  {n:"Clause_Type_Securite_Contrats_Fournisseurs.docx", iso:"A.5.20", desc:"Clauses sécurité standards"},
+  {n:"Clause_Type_Contrats_Fournisseurs_NonIT.docx", iso:"A.5.20", desc:"Pour services non-IT"},
+  {n:"Registre_Contrats_DPA_Fournisseurs.xlsx", iso:"A.5.20 / A.5.34", desc:"Contrats + DPA + dates expiration"},
+  {n:"Procedure_SCA_SBOM_Supply_Chain.docx", iso:"A.5.21", desc:"Software Bill of Materials"},
+  {n:"Rapports_Evaluation_Securite_Fournisseurs.pdf", iso:"A.5.22 / 8.1+", desc:"Audits + revue certifications"},
+  {n:"Fiche_Suivi_Annuel_Fournisseurs.xlsx", iso:"A.5.22", desc:"Suivi prestation, conformité, incidents"},
+  {n:"Procedure_Acquisition_Sortie_Cloud.docx", iso:"A.5.23", desc:"Onboarding/offboarding cloud"},
+  {n:"Inventaire_Services_Cloud_SaaS.xlsx", iso:"A.5.23", desc:"Tous les SaaS utilisés"}
+]],
+
+["16 — INCIDENTS", [
+  {n:"Procedure_Reponse_Incident.docx", iso:"A.5.26", desc:"Détection → réponse → clôture"},
+  {n:"Procedure_Recueil_Preuves_Forensique.docx", iso:"A.5.28", desc:"Préservation des preuves"},
+  {n:"Fiche_Reflexe_Premiere_Reaction.docx", iso:"A.5.24", desc:"Pour collaborateurs non-techniques"},
+  {n:"Formulaire_Qualification_Evenement.docx", iso:"A.5.25", desc:"Premier répondant"},
+  {n:"Formulaire_Signalement_Incident.docx", iso:"A.6.8", desc:"Accessible à tous, anonyme possible"},
+  {n:"Guide_Que_Faire_Cas_Incident.docx", iso:"A.5.28", desc:"Pour non-spécialistes"},
+  {n:"Registre_Incidents.xlsx", iso:"A.5.26", desc:"Tous les incidents (mineurs + majeurs)"},
+  {n:"Template_Fiche_RETEX.docx", iso:"A.5.27", desc:"Retour d'expérience post-incident"},
+  {n:"Rapports_Postmortems_Incidents.pdf", iso:"A.5.27", desc:"Post-mortem détaillés"},
+  {n:"Rapports_Simulations_Incidents.pdf", iso:"8.1+", desc:"Tabletop exercises, simulations"},
+  {n:"Annuaire_Contacts_Autorites.xlsx", iso:"A.5.5", desc:"CNIL, ANSSI, procureur + escalade"}
+]],
+
+["17 — CONTINUITÉ D'ACTIVITÉ (PCA / PRA)", [
+  {n:"BIA_Business_Impact_Analysis.xlsx", iso:"A.5.30", desc:"Analyse d'impact métier"},
+  {n:"PRA_DRP_Plan_Reprise.docx", iso:"A.5.30 / A.8.14", desc:"Plan de reprise d'activité"},
+  {n:"PCA_Plan_Continuite.docx", iso:"A.5.29 / A.5.30", desc:"Plan de continuité d'activité"},
+  {n:"Rapports_Tests_PRA_PCA.pdf", iso:"8.1+", desc:"Tests + RTO/RPO mesurés"},
+  {n:"Checklist_Securisation_Locaux_Urgence.docx", iso:"A.5.29", desc:"Évacuation/urgence"}
+]],
+
+["18 — RH & PERSONNES (A.6)", [
+  {n:"Formulaire_Verification_Antecedents.docx", iso:"A.6.1", desc:"Autorisation candidat + procédure RH"},
+  {n:"Procedure_Selection_Candidats.docx", iso:"A.6.1", desc:"3 niveaux de vérification"},
+  {n:"Clause_Type_Securite_Contrat_Travail.docx", iso:"A.6.2", desc:"Modèle juridique validé"},
+  {n:"Procedure_Onboarding_Securite.docx", iso:"A.6.2", desc:"Parcours J-7 à J+90"},
+  {n:"Procedure_Offboarding_Securite.docx", iso:"A.6.5 / A.5.11", desc:"Sortie + restitution"},
+  {n:"Procedure_Disciplinaire_Securite.docx", iso:"A.6.4", desc:"Échelle de sanctions"},
+  {n:"Checklist_Sortie_Confidentialite.xlsx", iso:"A.6.5", desc:"Rappel obligations post-emploi"},
+  {n:"NDA_Modele_Type.docx", iso:"A.6.6", desc:"NDA standard"},
+  {n:"Registre_NDA_Signes.xlsx", iso:"A.6.6", desc:"Collaborateurs + stagiaires + prestataires"},
+  {n:"Fiches_Poste_Securite.xlsx", iso:"A.5.2", desc:"Modèle RH avec responsabilités sécurité"},
+  {n:"Attestation_Annuelle_Lecture_Politiques.pdf", iso:"A.5.4", desc:"Signature annuelle par collaborateur"},
+  {n:"Matrice_Separation_Taches.xlsx", iso:"A.5.3", desc:"Fonctions support/admin/finance"}
+]],
+
+["19 — CONFORMITÉ & LÉGAL (A.5.31 — A.5.34)", [
+  {n:"Registre_Obligations_Legales.xlsx", iso:"A.5.31", desc:"Droit travail, PI, secret affaires"},
+  {n:"Registre_Legal_RGPD.xlsx", iso:"A.5.34", desc:"Registre des traitements RGPD"},
+  {n:"PIA_Privacy_Impact_Assessments.xlsx", iso:"A.5.34", desc:"Analyses d'impact RGPD"},
+  {n:"Procedure_Depot_Marquage_PI.docx", iso:"A.5.32", desc:"Logos, contenus, méthodologies"},
+  {n:"Conformite_Contrats_Clients.xlsx", iso:"A.5.31", desc:"Suivi exigences contractuelles clients"},
+  {n:"Fiche_Validation_Direction_Politiques.pdf", iso:"A.5.1", desc:"Signatures DG/RSSI"}
+]],
+
+["20 — ÉVALUATION DE LA PERFORMANCE (Clause 9)", [
+  ["20.1 — KPI & Surveillance", [
+    {n:"Tableau_Bord_KPI_SMSI.xlsx", iso:"9.1", desc:"KPI SMSI réguliers"},
+    {n:"Rapports_Surveillance_Mensuels.pdf", iso:"9.1", desc:"Mesurages + analyse"}
+  ]],
+  ["20.2 — Audits internes", [
+    {n:"Programme_Audit_Interne_Pluriannuel.xlsx", iso:"9.2.2", desc:"Fréquence, méthode, critères"},
+    {n:"Rapports_Audit_Interne_SMSI.pdf", iso:"9.2.1", desc:"Rapports détaillés par audit"},
+    {n:"Constats_NonConformites_Audit.xlsx", iso:"9.2.1", desc:"NC identifiées"},
+    {n:"Rapport_Annuel_Conformite_Interne.docx", iso:"A.5.36", desc:"Auto-évaluation par département"},
+    {n:"Rapport_Revue_A_Blanc_Pre_Audit.docx", iso:"A.5.35", desc:"Consultant externe"}
+  ]],
+  ["20.3 — Revue de direction", [
+    {n:"Convocation_Revues_Direction_SMSI.docx", iso:"9.3.1", desc:"Convocations + ordre du jour"},
+    {n:"Dossier_Revue_Direction_Inputs.docx", iso:"9.3.2", desc:"Éléments d'entrée documentés"},
+    {n:"PV_Revue_Direction_SMSI.pdf", iso:"9.3.3", desc:"Décisions + plans d'action"}
+  ]]
+]],
+
+["21 — AMÉLIORATION CONTINUE (Clause 10)", [
+  {n:"Rapport_Amelioration_Continue.docx", iso:"10.1", desc:"Plan PDCA"},
+  {n:"Journal_Amelioration_Continue.xlsx", iso:"10.1", desc:"Suivi des actions d'amélioration"},
+  {n:"Registre_Non_Conformites.xlsx", iso:"10.1+", desc:"NC + cause racine + statut"},
+  {n:"Plan_Actions_Correctives_CAPA.xlsx", iso:"10.2", desc:"Réponses aux NC identifiées"},
+  {n:"Registre_CAPA.xlsx", iso:"10.2", desc:"Toutes les actions correctives"}
+]],
+
+["22 — DOSSIER PRÉ-AUDIT & EVIDENCE PACK", [
+  {n:"Dossier_Pre_Audit_ISO27001.pdf", iso:"9.2+", desc:"Dossier complet de certification"},
+  {n:"Checklist_Finale_Pre_Audit.xlsx", iso:"9.2+", desc:"Vérification point par point"},
+  {n:"Evidence_Pack_Complet.pdf", iso:"9.2+", desc:"Toutes preuves classées par clause"},
+  {n:"Index_Evidence_Pack.xlsx", iso:"9.2+", desc:"Index avec identifiants uniques"},
+  {n:"Plan_Communication_Audit.docx", iso:"9.2", desc:"Communication vers auditeur"}
+]],
+
+["23 — TEMPLATES & MODÈLES", [
+  {n:"Modele_Risque.xlsx", iso:"6.1.2", desc:"Template entrée registre risques"},
+  {n:"Modele_Politique.docx", iso:"7.5", desc:"Template politique standard"},
+  {n:"Modele_Procedure.docx", iso:"7.5", desc:"Template procédure standard"},
+  {n:"Modele_Audit.docx", iso:"9.2", desc:"Template rapport d'audit"},
+  {n:"Modele_Fiche_Action.docx", iso:"10.1", desc:"Template fiche action corrective"},
+  {n:"Modele_Indicateur_KPI.xlsx", iso:"9.1", desc:"Template indicateur KPI"}
+]]
+];
+
+/* ============================================================
+   ICONS (SVG)
+   ============================================================ */
+const SVG_FILE_XLSX = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m8 13 8 8"/><path d="m16 13-8 8"/></svg>';
+const SVG_FILE_DOCX = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>';
+const SVG_FILE_PDF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h1.5a1 1 0 1 1 0 2H9v2"/><path d="M14 13v4"/><path d="M14 13h2"/></svg>';
+const SVG_FILE_DIAG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>';
+const SVG_FILE_PNG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+const SVG_FOLDER = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>';
+const SVG_FOLDER_OPEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2"/></svg>';
+const SVG_CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+const SVG_USER = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+const SVG_CALENDAR = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const SVG_CHECK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const SVG_X = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+const SVG_CLOCK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
+function fmtBadge(name){
+  if(name.endsWith(".xlsx")) return '<span class="fmt-badge fmt-xlsx">XLSX</span>';
+  if(name.endsWith(".docx")) return '<span class="fmt-badge fmt-docx">DOCX</span>';
+  if(name.endsWith(".pdf")){
+    if(/^(Diagramme|Schema|Cartographie|Plan_Locaux|Organigramme|Data_Flow)/i.test(name))
+      return '<span class="fmt-badge fmt-diag">DIAG</span>';
+    return '<span class="fmt-badge fmt-pdf">PDF</span>';
+  }
+  if(name.endsWith(".png") || name.endsWith(".jpg")) return '<span class="fmt-badge fmt-png">PNG</span>';
+  return '';
+}
+
+function icon(name){
+  let svg, cls;
+  if(name.endsWith(".xlsx")){ svg = SVG_FILE_XLSX; cls = "xlsx"; }
+  else if(name.endsWith(".docx")){ svg = SVG_FILE_DOCX; cls = "docx"; }
+  else if(name.endsWith(".pdf")){
+    if(/^(Diagramme|Schema|Cartographie|Plan_Locaux|Organigramme|Data_Flow)/i.test(name)){ svg = SVG_FILE_DIAG; cls = "diag"; }
+    else { svg = SVG_FILE_PDF; cls = "pdf"; }
+  }
+  else if(name.endsWith(".png") || name.endsWith(".jpg")){ svg = SVG_FILE_PNG; cls = "png"; }
+  else { svg = SVG_FOLDER; cls = ""; }
+  return '<span class="file-icon ' + cls + '">' + svg + '</span>';
+}
+
+/* ============================================================
+   IndexedDB
+   ============================================================ */
+function initDB(){
+  const r = indexedDB.open(DB, 1);
+  r.onupgradeneeded = e => {
+    db = e.target.result;
+    db.createObjectStore("items", {keyPath:"id"});
+  };
+  r.onsuccess = e => {
+    db = e.target.result;
+    populateRespFilter();
+    render();
+  };
+}
+
+function getItem(id){
+  return new Promise(resolve => {
+    const req = db.transaction("items","readonly").objectStore("items").get(id);
+    req.onsuccess = () => resolve(req.result || {id});
+  });
+}
+
+function saveItem(data){
+  data.id = data.id;
+  db.transaction("items","readwrite").objectStore("items").put(data);
+}
+
+function getAll(){
+  return new Promise(resolve => {
+    const req = db.transaction("items","readonly").objectStore("items").getAll();
+    req.onsuccess = () => resolve(req.result || []);
+  });
+}
+
+function populateRespFilter(){
+  const sel = document.getElementById("filter-resp");
+  sel.innerHTML = '<option value="">— Tous —</option>';
+  RESPONSABLES.forEach(r => {
+    const opt = document.createElement("option");
+    opt.value = r; opt.textContent = r;
+    sel.appendChild(opt);
+  });
+}
+
+/* ============================================================
+   Compteurs
+   ============================================================ */
+function countLeavesSubtree(content){
+  let total = 0;
+  content.forEach(c => {
+    if(Array.isArray(c)){
+      total += countLeavesSubtree(c[1]);
+    } else if(typeof c === "object" && c.n){
+      total++;
+    }
+  });
+  return total;
+}
+
+function countLeaves(arr){
+  let total = 0;
+  arr.forEach(d => total += countLeavesSubtree(d[1]));
+  return total;
+}
+
+/* ============================================================
+   Render
+   ============================================================ */
+let openDetails = new Set();
+
+async function render(){
+  const root = document.getElementById("tree");
+  root.innerHTML = "";
+  const total = countLeaves(DATA);
+  document.getElementById("stat-total").textContent = total;
+
+  const allItems = await getAll();
+  const itemMap = {};
+  allItems.forEach(i => { itemMap[i.id] = i; });
+
+  function fileEl(item, path){
+    const id = path + "/" + item.n;
+    const data = itemMap[id] || {id};
+
+    const wrap = document.createElement("div");
+    wrap.className = "file-wrap";
+
+    const row = document.createElement("div");
+    row.className = "file-row";
+    row.dataset.id = id;
+    row.dataset.search = (item.n + " " + (item.iso||"") + " " + (item.desc||"") + " " + (data.responsable||"") + " " + (data.notes||"")).toLowerCase();
+    row.dataset.responsable = data.responsable || "";
+    row.dataset.validation = data.validation || "";
+    row.dataset.checked = data.checked ? "1" : "0";
+    if(data.checked) row.classList.add("done");
+
+    /* Checkbox */
+    const checkDiv = document.createElement("div");
+    checkDiv.className = "check";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!data.checked;
+    cb.addEventListener("click", e => e.stopPropagation());
+    cb.onchange = async () => {
+      const d = await getItem(id);
+      d.checked = cb.checked;
+      if(cb.checked && !d.dateDelivery) d.dateDelivery = new Date().toISOString().slice(0,10);
+      saveItem(d);
+      row.classList.toggle("done", cb.checked);
+      row.dataset.checked = cb.checked ? "1" : "0";
+      updateProgress();
+      // refresh quick meta
+      const quick = row.querySelector(".quick-meta");
+      if(quick) quick.replaceWith(buildQuickMeta(d));
+    };
+    checkDiv.appendChild(cb);
+
+    /* Name + meta */
+    const nameDiv = document.createElement("div");
+    nameDiv.className = "name";
+    nameDiv.innerHTML =
+      '<div class="row-1">' + icon(item.n) + '<strong>' + item.n + '</strong>' + fmtBadge(item.n)
+      + (item.iso ? ' <span class="iso-ref">(' + item.iso + ')</span>' : '') + '</div>'
+      + (item.desc ? '<div class="desc">' + item.desc + '</div>' : '');
+
+    /* Quick meta tags */
+    nameDiv.appendChild(buildQuickMeta(data));
+
+    /* Expand toggle */
+    const toggle = document.createElement("div");
+    toggle.className = "expand-toggle";
+    toggle.innerHTML = SVG_CHEVRON;
+
+    row.append(checkDiv, nameDiv, toggle);
+
+    /* Detail panel */
+    const detail = document.createElement("div");
+    detail.className = "detail-panel";
+    if(openDetails.has(id)){
+      detail.classList.add("open");
+      row.classList.add("expanded");
+    }
+    detail.innerHTML = buildDetailHTML(id, data);
+
+    /* Click row to expand (but not on the checkbox) */
+    row.onclick = (e) => {
+      if(e.target.closest(".check")) return;
+      const isOpen = detail.classList.toggle("open");
+      row.classList.toggle("expanded", isOpen);
+      if(isOpen) openDetails.add(id);
+      else openDetails.delete(id);
+    };
+
+    /* Delegate input changes inside detail */
+    detail.addEventListener("change", async e => {
+      const t = e.target;
+      if(!t.dataset.field) return;
+      const d = await getItem(id);
+      d[t.dataset.field] = t.value;
+      saveItem(d);
+      // refresh quick meta + dataset
+      row.dataset.responsable = d.responsable || "";
+      row.dataset.validation = d.validation || "";
+      const quick = row.querySelector(".quick-meta");
+      if(quick) quick.replaceWith(buildQuickMeta(d));
+    });
+
+    /* Validation buttons */
+    detail.addEventListener("click", async e => {
+      const btn = e.target.closest("button[data-act]");
+      if(!btn) return;
+      e.stopPropagation();
+      const d = await getItem(id);
+      const act = btn.dataset.act;
+      if(act === "approve"){
+        d.validation = "approved";
+        d.validatedAt = new Date().toISOString().slice(0,10);
+      } else if(act === "reject"){
+        d.validation = "rejected";
+        d.validatedAt = new Date().toISOString().slice(0,10);
+      } else if(act === "pending"){
+        d.validation = "pending";
+        d.validatedAt = "";
+      } else if(act === "send"){
+        const author = detail.querySelector('[data-field="msg-author"]').value.trim();
+        const text = detail.querySelector('[data-field="msg-text"]').value.trim();
+        if(!text) return;
+        d.comments = d.comments || [];
+        d.comments.push({
+          ts: new Date().toISOString(),
+          author: author || "(Anonyme)",
+          text
+        });
+        detail.querySelector('[data-field="msg-text"]').value = "";
+      }
+      saveItem(d);
+      row.dataset.validation = d.validation || "";
+      detail.innerHTML = buildDetailHTML(id, d);
+      const quick = row.querySelector(".quick-meta");
+      if(quick) quick.replaceWith(buildQuickMeta(d));
+      updateProgress();
+    });
+
+    wrap.append(row, detail);
+    return wrap;
+  }
+
+  function folderEl(name, content, path, isRoot){
+    const wrap = document.createElement("div");
+    wrap.className = "node" + (isRoot ? " root" : "");
+
+    const title = document.createElement("div");
+    title.className = "folder open";
+
+    const child = document.createElement("div");
+    child.className = "children open";
+
+    const counts = countLeavesSubtree(content);
+
+    title.innerHTML = '<span class="folder-icon">' + SVG_FOLDER_OPEN + '</span>'
+      + '<span>' + name + '</span>'
+      + '<span class="section-cat-count">' + counts + ' preuves</span>';
+
+    content.forEach(c => {
+      if(Array.isArray(c)){
+        child.appendChild(folderEl(c[0], c[1], path + "/" + c[0], false));
+      } else if(typeof c === "object" && c.n){
+        child.appendChild(fileEl(c, path));
+      }
+    });
+
+    title.onclick = () => {
+      const isOpen = child.classList.toggle("open");
+      title.classList.toggle("open", isOpen);
+      const fi = title.querySelector(".folder-icon");
+      if(fi) fi.innerHTML = isOpen ? SVG_FOLDER_OPEN : SVG_FOLDER;
+    };
+
+    wrap.append(title, child);
+    return wrap;
+  }
+
+  DATA.forEach(d => {
+    root.appendChild(folderEl(d[0], d[1], d[0], true));
+  });
+
+  updateProgress();
+}
+
+function buildQuickMeta(data){
+  const div = document.createElement("div");
+  div.className = "quick-meta";
+  let html = "";
+  if(data.responsable){
+    html += '<span class="quick-tag has">' + SVG_USER + ' ' + escapeHtml(data.responsable) + '</span>';
+  }
+  if(data.dateRequest){
+    html += '<span class="quick-tag">' + SVG_CALENDAR + ' Demandée : ' + data.dateRequest + '</span>';
+  }
+  if(data.dateDelivery){
+    html += '<span class="quick-tag delivered">' + SVG_CHECK + ' Livrée : ' + data.dateDelivery + '</span>';
+  }
+  if(data.validation === "approved"){
+    html += '<span class="quick-tag approved">' + SVG_CHECK + ' Approuvée' + (data.validatedAt ? ' ('+data.validatedAt+')' : '') + '</span>';
+  } else if(data.validation === "rejected"){
+    html += '<span class="quick-tag rejected">' + SVG_X + ' Rejetée</span>';
+  } else if(data.validation === "pending"){
+    html += '<span class="quick-tag pending">' + SVG_CLOCK + ' Validation en attente</span>';
+  }
+  if(data.comments && data.comments.length){
+    html += '<span class="quick-tag">' + data.comments.length + ' message' + (data.comments.length>1?'s':'') + '</span>';
+  }
+  div.innerHTML = html;
+  return div;
+}
+
+function buildDetailHTML(id, d){
+  const respOptions = ['<option value="">— Choisir —</option>']
+    .concat(RESPONSABLES.map(r =>
+      '<option value="' + escapeAttr(r) + '"' + (d.responsable === r ? ' selected' : '') + '>' + escapeHtml(r) + '</option>'
+    )).join("");
+
+  const comments = (d.comments || []);
+  const commentsHTML = comments.length ?
+    comments.map(c => {
+      const date = c.ts ? new Date(c.ts).toLocaleString("fr-FR") : "";
+      return '<div class="message"><div class="message-head"><span>' + escapeHtml(c.author) + '</span><span>' + date + '</span></div><div class="message-body">' + escapeHtml(c.text) + '</div></div>';
+    }).join("")
+    : '<div class="thread-empty">Aucun message pour le moment.</div>';
+
+  const valStatus = d.validation || "";
+
+  return '<div class="detail-grid">'
+
+    + '<div class="detail-section">'
+      + '<h4>' + SVG_USER + ' Responsable & Suivi</h4>'
+      + '<div class="field">'
+        + '<label>Responsable assigné</label>'
+        + '<select data-field="responsable">' + respOptions + '</select>'
+      + '</div>'
+      + '<div class="field">'
+        + '<label>Responsable (texte libre / email)</label>'
+        + '<input type="text" data-field="responsableNom" placeholder="Ex : Jean Dupont — jean.dupont@smalter.com" value="' + escapeAttr(d.responsableNom||"") + '">'
+      + '</div>'
+      + '<div class="field-row">'
+        + '<div class="field">'
+          + '<label>Date de demande</label>'
+          + '<input type="date" data-field="dateRequest" value="' + escapeAttr(d.dateRequest||"") + '">'
+        + '</div>'
+        + '<div class="field">'
+          + '<label>Date de livraison</label>'
+          + '<input type="date" data-field="dateDelivery" value="' + escapeAttr(d.dateDelivery||"") + '">'
+        + '</div>'
+      + '</div>'
+    + '</div>'
+
+    + '<div class="detail-section">'
+      + '<h4>' + SVG_CHECK + ' Validation par le responsable</h4>'
+      + '<div class="field">'
+        + '<label>Statut</label>'
+        + '<div class="validation-status">'
+          + '<button class="small ' + (valStatus==="approved"?"success":"") + '" data-act="approve">' + SVG_CHECK + ' &nbsp;Approuver</button>'
+          + '<button class="small ' + (valStatus==="rejected"?"danger":"") + '" data-act="reject">' + SVG_X + ' &nbsp;Rejeter</button>'
+          + '<button class="small ' + (valStatus==="pending"?"warn":"") + '" data-act="pending">' + SVG_CLOCK + ' &nbsp;En attente</button>'
+        + '</div>'
+      + '</div>'
+      + '<div class="field">'
+        + '<label>Validé par</label>'
+        + '<input type="text" data-field="validatedBy" placeholder="Nom du valideur" value="' + escapeAttr(d.validatedBy||"") + '">'
+      + '</div>'
+      + '<div class="field">'
+        + '<label>Date de validation</label>'
+        + '<input type="date" data-field="validatedAt" value="' + escapeAttr(d.validatedAt||"") + '">'
+      + '</div>'
+      + '<div class="field">'
+        + '<label>Commentaire de validation</label>'
+        + '<textarea data-field="validationComment" placeholder="Ex : Document conforme. Manque la signature DG.">' + escapeHtml(d.validationComment||"") + '</textarea>'
+      + '</div>'
+    + '</div>'
+
+    + '<div class="detail-section full">'
+      + '<h4>Notes internes</h4>'
+      + '<div class="field">'
+        + '<textarea data-field="notes" placeholder="Notes libres (rappels, points d\'attention, références…)" style="min-height:50px">' + escapeHtml(d.notes||"") + '</textarea>'
+      + '</div>'
+    + '</div>'
+
+    + '<div class="detail-section full">'
+      + '<h4>Communication avec le responsable</h4>'
+      + '<div class="thread">' + commentsHTML + '</div>'
+      + '<div class="new-message-form">'
+        + '<div class="row">'
+          + '<input type="text" data-field="msg-author" placeholder="Votre nom (optionnel)">'
+          + '<button class="primary small" data-act="send">Envoyer le message</button>'
+        + '</div>'
+        + '<textarea data-field="msg-text" placeholder="Saisir un message à destination du responsable de cette preuve…" style="min-height:50px"></textarea>'
+      + '</div>'
+    + '</div>'
+
+  + '</div>';
+}
+
+function escapeHtml(s){
+  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function escapeAttr(s){
+  return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ============================================================
+   Progression & Stats
+   ============================================================ */
+async function updateProgress(){
+  const total = document.querySelectorAll(".file-row").length;
+  const done = document.querySelectorAll(".file-row.done").length;
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById("progress-text").textContent = pct + "% livré";
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("stat-done").textContent = done;
+  document.getElementById("stat-remaining").textContent = total - done;
+
+  /* Validation stats */
+  let approved = 0, pending = 0, rejected = 0;
+  document.querySelectorAll(".file-row").forEach(r => {
+    const v = r.dataset.validation;
+    if(v === "approved") approved++;
+    else if(v === "pending") pending++;
+    else if(v === "rejected") rejected++;
+  });
+  document.getElementById("stat-approved").textContent = approved;
+  document.getElementById("stat-pending").textContent = pending;
+  document.getElementById("stat-rejected").textContent = rejected;
+}
+
+/* ============================================================
+   Theme + Actions
+   ============================================================ */
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+
+function expandAll(){
+  document.querySelectorAll(".children").forEach(c => c.classList.add("open"));
+  document.querySelectorAll(".folder").forEach(f => {
+    f.classList.add("open");
+    const ic = f.querySelector(".folder-icon");
+    if(ic) ic.innerHTML = SVG_FOLDER_OPEN;
+  });
+}
+
+function collapseAll(){
+  document.querySelectorAll(".node:not(.root) .children").forEach(c => c.classList.remove("open"));
+  document.querySelectorAll(".node:not(.root) .folder").forEach(f => {
+    f.classList.remove("open");
+    const ic = f.querySelector(".folder-icon");
+    if(ic) ic.innerHTML = SVG_FOLDER;
+  });
+}
+
+function resetAll(){
+  if(!confirm("Réinitialiser TOUTES les données de suivi (cases, responsables, dates, validations, messages) ?")) return;
+  const tx = db.transaction("items","readwrite");
+  tx.objectStore("items").clear();
+  tx.oncomplete = () => { openDetails.clear(); render(); };
+}
+
+function filterTree(){
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const fr = document.getElementById("filter-resp").value;
+  const fv = document.getElementById("filter-valid").value;
+  const fs = document.getElementById("filter-state").value;
+
+  document.querySelectorAll(".file-row").forEach(r => {
+    let show = true;
+    const txt = r.dataset.search || "";
+    if(q && !txt.includes(q)) show = false;
+    if(fr && r.dataset.responsable !== fr) show = false;
+    if(fv){
+      if(fv === "none" && r.dataset.validation) show = false;
+      else if(fv !== "none" && r.dataset.validation !== fv) show = false;
+    }
+    if(fs === "done" && r.dataset.checked !== "1") show = false;
+    if(fs === "todo" && r.dataset.checked === "1") show = false;
+
+    const wrap = r.closest(".file-wrap");
+    if(wrap) wrap.classList.toggle("hidden", !show);
+  });
+}
+
+function exportCSV(){
+  getAll().then(allItems => {
+    const map = {};
+    allItems.forEach(i => map[i.id] = i);
+
+    let csv = "Catégorie;Sous-catégorie;Livrable;Format;Référence ISO;Description;Responsable;Responsable (nom);Date demande;Date livraison;Livrée;Validation;Validé par;Date validation;Commentaire validation;Notes;Messages\n";
+    function walk(items, cat, sub){
+      items.forEach(c => {
+        if(Array.isArray(c)){
+          if(!sub) walk(c[1], cat, c[0]);
+          else walk(c[1], cat + " > " + sub, c[0]);
+        } else if(typeof c === "object" && c.n){
+          const id = (sub ? cat + "/" + sub : cat) + "/" + c.n;
+          // We need to reconstruct the path the same way as render uses
+          // path is built per recursion call. Simpler: rebuild via DOM dataset
+          const d = map[id] || {};
+          // Rebuild with the actual id format used in render: top-level cat + "/" + ... + "/" + name
+          // Our walk above builds id with cat[+/+sub] which matches render. Good.
+          const ext = c.n.split(".").pop().toUpperCase();
+          const messagesText = (d.comments||[]).map(m => '['+m.author+'] '+m.text).join(" | ");
+          const fields = [
+            cat, sub||"", c.n, ext, c.iso||"", (c.desc||"").replace(/[;\n]/g," "),
+            d.responsable||"", d.responsableNom||"", d.dateRequest||"", d.dateDelivery||"",
+            d.checked ? "Oui" : "Non",
+            d.validation || "",
+            d.validatedBy||"", d.validatedAt||"",
+            (d.validationComment||"").replace(/[;\n]/g," "),
+            (d.notes||"").replace(/[;\n]/g," "),
+            messagesText.replace(/[;\n]/g," ")
+          ];
+          csv += fields.map(x => '"'+String(x).replace(/"/g,'""')+'"').join(";") + "\n";
+        }
+      });
+    }
+    DATA.forEach(d => walk(d[1], d[0], ""));
+    const blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Smalter_ISO27001_Suivi_" + new Date().toISOString().slice(0,10) + ".csv";
+    a.click();
+  });
+}
+
+initDB();
+</script>
+
+</body>
+</html>
